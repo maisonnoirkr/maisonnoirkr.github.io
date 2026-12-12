@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON NOIR 메종누아 | 셀렉티드 럭셔리 쇼룸</title>
+<meta name="description" content="MAISON NOIR 메종누아 — 샤넬, 에르메스, 루이비통, 디올, 구찌, 프라다, 셀린느, 발렌시아가 셀렉티드 럭셔리 쇼룸. 가방, 지갑, 신발, 시계, 주얼리 컬렉션.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://maisonnoirkr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MAISON NOIR 메종누아 | 셀렉티드 럭셔리 쇼룸">
+<meta property="og:description" content="블랙 앤 화이트 에디토리얼 럭셔리 쇼룸. 샤넬·에르메스·루이비통 등 셀렉티드 컬렉션.">
+<meta property="og:url" content="https://maisonnoirkr.github.io/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--black:#0a0a0a;--white:#fff;--gray:#6f6f6f;--line:#111;--soft:#f4f4f2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--black);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+.serif{font-family:Georgia,"Times New Roman","Nanum Myeongjo","Apple SD Gothic Neo",serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+/* header */
+.topbar{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:8px 20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:3px solid var(--black);z-index:50}
+.hwrap{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+.logo{font-size:clamp(24px,4.5vw,38px);letter-spacing:.32em;font-weight:700;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.5em;color:var(--gray);margin-top:5px;font-family:inherit}
+nav{display:flex;gap:22px;font-size:13px;letter-spacing:.14em;font-weight:600}
+nav a{padding:4px 0;border-bottom:2px solid transparent;transition:.25s}
+nav a:hover{border-color:var(--black)}
+@media(max-width:640px){nav{gap:14px;font-size:12px}.topbar .hide{display:none}}
+/* hero */
+.hero{max-width:1280px;margin:auto;padding:56px 20px 40px;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.42em;text-transform:uppercase;border-top:6px solid var(--black);display:inline-block;padding-top:10px;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,8.5vw,104px);line-height:.98;font-weight:700;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero p{margin-top:24px;max-width:520px;color:#333;font-size:16px}
+.hero-cta{margin-top:30px;display:inline-block;background:var(--black);color:var(--white);padding:14px 34px;letter-spacing:.22em;font-size:13px;transition:.25s}
+.hero-cta:hover{background:#333;transform:translateY(-2px)}
+.hero-side{background:var(--black);color:var(--white);padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;position:relative;overflow:hidden}
+.hero-side::after{content:"N";position:absolute;right:-30px;bottom:-90px;font-size:300px;font-family:Georgia,serif;opacity:.14;line-height:1}
+.hero-side .issue{font-size:11px;letter-spacing:.4em;text-transform:uppercase}
+.hero-side h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:18px 0}
+.hero-side ul{list-style:none;font-size:13px;color:#cfcfcf}
+.hero-side li{border-top:1px solid #333;padding:9px 0}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-side{min-height:260px}}
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);white-space:nowrap;padding:12px 0}
+.marquee div{display:inline-block;animation:scroll 28s linear infinite;font-size:14px;letter-spacing:.34em;text-transform:uppercase}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* sections */
+section{max-width:1280px;margin:auto;padding:52px 20px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--black);padding-bottom:14px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(30px,5vw,52px);line-height:1}
+.sec-head span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gray)}
+/* filters */
+.filters{padding:22px 0 6px;display:grid;gap:14px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow b{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-right:6px}
+.chip{border:1px solid var(--black);padding:7px 16px;border-radius:999px;font-size:13px;transition:.2s;background:var(--white)}
+.chip:hover{background:var(--soft)}
+.chip.on{background:var(--black);color:var(--white)}
+.count{font-size:13px;color:var(--gray);margin:14px 0 18px;letter-spacing:.08em}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}}
+.card{cursor:pointer}
+.card:nth-child(4n+2){transform:translateY(18px)}
+@media(max-width:680px){.card:nth-child(4n+2){transform:none}.card:nth-child(even){transform:translateY(12px)}}
+.visual{aspect-ratio:3/3.7;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:.35s}
+.card:hover .visual{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.18)}
+.visual .mono{font-family:Georgia,serif;font-size:clamp(56px,7vw,92px);line-height:1;opacity:.92}
+.visual .shape{position:absolute;border:1.5px solid currentColor;opacity:.55}
+.visual .tag{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.visual .no{position:absolute;bottom:10px;right:14px;font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.75}
+.meta{padding:14px 2px 0;border-top:2px solid var(--black);margin-top:12px}
+.meta .brand{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray)}
+.meta h3{font-size:16px;margin:4px 0 2px;font-weight:700}
+.meta .cat{font-size:12px;color:var(--gray)}
+.meta .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.meta .pno{font-family:Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.04em}
+.kakao{display:inline-block;background:var(--black);color:var(--white);padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;transition:.25s;white-space:nowrap}
+.kakao:hover{background:#3a3a3a;transform:translateY(-1px)}
+.empty{grid-column:1/-1;text-align:center;padding:70px 0;color:var(--gray);font-size:16px}
+/* notice */
+.notice{background:var(--black);color:var(--white)}
+.notice .inner{max-width:1280px;margin:auto;padding:56px 20px}
+.notice h2{font-size:clamp(30px,5vw,52px);border-bottom:3px solid var(--white);padding-bottom:14px}
+.notice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:10px}
+@media(max-width:760px){.notice-grid{grid-template-columns:1fr}}
+.notice article{padding:26px 26px 26px 0;border-bottom:1px solid #333}
+.notice article:nth-child(odd){padding-right:40px}
+.notice .num{font-family:Georgia,serif;font-style:italic;font-size:30px}
+.notice h3{font-size:19px;margin:8px 0 8px}
+.notice p{color:#d6d6d6;font-size:14.5px}
+.notice strong{color:#fff}
+/* footer */
+footer{border-top:3px solid var(--black)}
+.fwrap{max-width:1280px;margin:auto;padding:44px 20px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .flogo{font-size:30px;letter-spacing:.3em;font-weight:700}
+footer p{color:var(--gray);font-size:13px;margin-top:8px;max-width:420px}
+.copy{border-top:1px solid #ddd;padding:16px 20px;text-align:center;font-size:12px;color:var(--gray);letter-spacing:.14em}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.overlay.open{display:flex}
+.modal{background:var(--white);max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.modal{grid-template-columns:1fr}}
+.mvisual{min-height:320px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.mvisual .mono{font-family:Georgia,serif;font-size:130px}
+.mbody{padding:34px 30px}
+.mbody .brand{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gray)}
+.mbody h3{font-size:27px;line-height:1.25;margin:8px 0 4px}
+.mbody .cat{color:var(--gray);font-size:13px}
+.mbody .pno{font-family:Georgia,serif;font-style:italic;font-size:24px;margin:20px 0 0;border-top:2px solid var(--black);padding-top:16px}
+.mbody .inquiry{font-size:14px;color:#333;margin:8px 0 16px}
+.mbody .kakao{display:block;text-align:center;padding:15px 20px;font-size:14px;margin-bottom:20px}
+.mbody p{font-size:14.5px;color:#333;margin-bottom:14px}
+.mbody .guide{background:var(--soft);padding:16px;font-size:13.5px}
+.mbody .guide b{display:block;letter-spacing:.18em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.close{position:absolute;top:10px;right:14px;font-size:30px;line-height:1;z-index:2;background:var(--white);width:40px;height:40px;border:1px solid var(--black);border-radius:50%}
+.close:hover{background:var(--black);color:var(--white)}
+</style>
+</head>
+<body>
+<div class="topbar"><span>Selected Luxury Showroom</span><span class="hide">Seoul · Editorial Collection</span><span>Vol. 01</span></div>
+<header>
+  <div class="hwrap">
+    <a class="logo serif" href="#">MAISON NOIR<small>메종누아</small></a>
+    <nav>
+      <a href="#brands">브랜드</a>
+      <a href="#categories">카테고리</a>
+      <a href="#notice">공지사항</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="kicker">The Black &amp; White Issue</span>
+    <h1 class="serif">럭셔리는<br><em>절제</em>에서<br>완성된다.</h1>
+    <p>MAISON NOIR는 세계적인 메종의 아이코닉 피스를 엄선해 소개하는 셀렉티드 럭셔리 쇼룸입니다. 화려함보다 본질, 유행보다 태도. 당신의 스타일을 정의할 단 하나의 피스를 만나보세요.</p>
+    <a class="hero-cta" href="#collection">컬렉션 보기</a>
+  </div>
+  <aside class="hero-side">
+    <div>
+      <div class="issue">Editor's Pick</div>
+      <h2 class="serif">이번 시즌,<br>편집장이 고른<br>아이콘들</h2>
+    </div>
+    <ul>
+      <li>샤넬 · 클래식 플랩 백</li>
+      <li>에르메스 · 켈리 &amp; 버킨</li>
+      <li>루이비통 · 모노그램 컬렉션</li>
+      <li>디올 · 레이디 디올</li>
+    </ul>
+  </aside>
+</div>
+
+<div class="marquee" aria-hidden="true"><div>CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ DIOR ✦ GUCCI ✦ PRADA ✦ CELINE ✦ BALENCIAGA ✦ CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ DIOR ✦ GUCCI ✦ PRADA ✦ CELINE ✦ BALENCIAGA ✦&nbsp;</div></div>
+
+<section id="collection">
+  <div class="sec-head"><h2 class="serif">Collection</h2><span id="brands">Brands / Categories</span></div>
+  <div class="filters">
+    <div class="frow" id="brandFilters"><b>브랜드</b></div>
+    <div class="frow" id="categories"><b>카테고리</b></div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="notice" id="notice">
+  <div class="inner">
+    <h2 class="serif">주문 안내 <span style="font-size:16px;letter-spacing:.3em">NOTICE</span></h2>
+    <div class="notice-grid">
+      <article><div class="num">01</div><h3>주문 · 취소 안내</h3><p>입금과 동시에 공장으로 주문이 들어갑니다. <strong>주문 취소 및 변경이 불가</strong>하니 신중하게 구매해 주세요.</p></article>
+      <article><div class="num">02</div><h3>타업체 구매 이력 고지 필수</h3><p>수령 전인 타업체·직구 상품(알리, 테무, 일반 제품, 영양제 등) 구매 이력이 있다면 꼭 말씀해 주세요. 통관일이 겹칠 경우 자동 합산되어 세관 검사가 진행될 수 있으며, 수량·금액이 기준을 초과하면 적발되어 상품이 자동 폐기됩니다.</p></article>
+      <article><div class="num">03</div><h3>통관부호 및 개인정보 확인</h3><p>통관부호는 개인정보 강화로 1년에 1회 갱신됩니다. 관세청에 등록된 이름·전화번호·주소·통관부호를 정확히 입력해 주세요. 잘못된 정보 입력 시 세관 적발 및 폐기 처리되며, 고객 과실로 재발송이 불가합니다.</p></article>
+      <article><div class="num">04</div><h3>교환 / 환불 불가 안내</h3><p>모든 제품은 교환·환불이 불가합니다. 미세 실밥, 박음선, 미세 스크래치, 배송 중 박스 파손, 미세 색상 차이, 본드 자국, 냄새, 사이즈·단순 변심 등은 정품에서도 있을 수 있는 부분으로 교환·환불 사유가 되지 않습니다. 불량은 동일 디자인으로만 교환 가능합니다.</p></article>
+      <article><div class="num">05</div><h3>검수 사진 안내</h3><p>발송 전 검수 사진을 보내드립니다. <strong>검수 사진을 보내드린 후 24시간 이내에 별도의 답변이 없으실 경우, 상품을 확인하신 것으로 간주하여 발송해 드리겠습니다.</strong> 양해 부탁드립니다.</p></article>
+      <article><div class="num">06</div><h3>배송 안내</h3><p>배송 기간은 QC(검수)를 받으신 후 약 2주이며, 세관 지연으로 기간이 소요될 수 있습니다. 이는 국가기관의 통관 문제로 교환·환불 사유가 되지 않습니다. 신발은 단속이 심하여 브랜드 케이스 제거 후 배송됩니다.</p></article>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <div>
+      <div class="flogo serif">MAISON NOIR</div>
+      <p>메종누아 셀렉티드 럭셔리 쇼룸. 샤넬, 에르메스, 루이비통, 디올, 구찌, 프라다, 셀린느, 발렌시아가의 아이코닉 피스를 엄선합니다.</p>
+    </div>
+    <nav>
+      <a href="#brands">브랜드</a>
+      <a href="#categories">카테고리</a>
+      <a href="#notice">공지사항</a>
+    </nav>
+  </div>
+  <div class="copy">© 2026 MAISON NOIR. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="close" id="closeBtn" aria-label="닫기">×</button>
+    <div class="mvisual" id="mVisual"><span class="mono" id="mMono"></span></div>
+    <div class="mbody">
+      <div class="brand" id="mBrand"></div>
+      <h3 class="serif" id="mName"></h3>
+      <div class="cat" id="mCat"></div>
+      <div class="pno" id="mNo"></div>
+      <p class="inquiry">사진과 상품번호로 카카오톡 문의 주시면 재고·사이즈·가격을 안내해 드립니다.</p>
+      <a class="kakao" href="https://pf.kakao.com/_DwWnxl/chat" target="_blank" rel="noopener">카톡 문의</a>
+      <p id="mDesc"></p>
+      <div class="guide"><b>주문 안내</b>입금과 동시에 공장으로 주문이 들어가 취소·변경이 불가합니다. 발송 전 검수 사진을 보내드리며, 24시간 이내 답변이 없으면 확인하신 것으로 간주하여 발송합니다. 타업체 구매 이력이 있으시면 주문 전 꼭 고지해 주세요.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS=[
+["샤넬","CHANEL","가방","클래식 플랩 백 미디움 캐비어","No.383233","샤넬의 상징, 퀼팅 캐비어 가죽과 골드 체인의 완벽한 조화. 시대를 초월하는 아이코닉 플랩 백입니다."],
+["샤넬","CHANEL","가방","19 플랩 백 라지","No.418972","볼드한 퀼팅과 체인 디테일이 돋보이는 현대적인 클래식. 데일리 룩에 강렬한 포인트를 더합니다."],
+["샤넬","CHANEL","지갑","클래식 롱 지갑 캐비어","No.398453","캐비어 가죽의 견고함과 CC 로고의 우아함. 카드와 지폐를 넉넉히 수납하는 롱 월렛입니다."],
+["샤넬","CHANEL","신발","발레리나 플랫 투톤","No.204190","투톤 토캡이 시그니처인 샤넬 발레리나. 어떤 룩에도 우아하게 어우러집니다."],
+["샤넬","CHANEL","주얼리","CC 로고 진주 네크리스","No.265030","진주와 CC 참이 어우러진 클래식 네크리스. 샤넬 특유의 여성스러움을 완성합니다."],
+["에르메스","HERMÈS","가방","버킨 25 토고 골드","No.822117","장인의 손길로 완성되는 에르메스의 정수. 토고 가죽의 깊은 질감이 돋보이는 버킨 25입니다."],
+["에르메스","HERMÈS","가방","켈리 28 셀리에 엡솜","No.777894","구조적인 실루엣과 절제된 우아함. 셀리에 스티칭이 만드는 단정한 라인의 켈리입니다."],
+["에르메스","HERMÈS","지갑","베안 지갑 앱송","No.610792","H 버클이 포인트인 베안 월렛. 앱송 가죽의 섬세한 그레인이 고급스러움을 더합니다."],
+["에르메스","HERMÈS","신발","오란 샌들 카프스킨","No.769667","H 컷아웃 스트랩이 시그니처인 오란 샌들. 여름 룩의 완성입니다."],
+["에르메스","HERMÈS","주얼리","클릭 H 브레이슬릿","No.667740","에나멜과 골드 하드웨어의 조화. 손목 위의 에르메스 시그니처입니다."],
+["루이비통","LOUIS VUITTON","가방","네버풀 MM 모노그램","No.746857","모노그램 캔버스의 대표 토트. 넉넉한 수납과 파우치가 함께하는 데일리 아이콘입니다."],
+["루이비통","LOUIS VUITTON","가방","알마 BB 에피 블랙","No.779832","에피 가죽의 그래픽한 질감과 둥근 실루엣. 크로스바디로 연출하는 알마 BB입니다."],
+["루이비통","LOUIS VUITTON","지갑","지피 월렛 모노그램","No.925075","지퍼 어라운드 방식의 클래식 롱 월렛. 모노그램 캔버스로 완성했습니다."],
+["루이비통","LOUIS VUITTON","신발","LV 트레이너 스니커즈","No.113866","스트릿 감성과 럭셔리의 만남. 볼륨감 있는 실루엣의 LV 트레이너입니다."],
+["디올","DIOR","가방","레이디 디올 미디엄 까나쥬","No.187292","까나쥬 퀼팅과 DIOR 참이 빛나는 하우스의 아이콘. 우아함의 대명사입니다."],
+["디올","DIOR","가방","북 토트 라지 오블리크","No.237207","디올 오블리크 자카드의 그래픽한 매력. 넉넉한 사이즈의 북 토트입니다."],
+["디올","DIOR","지갑","새들 플랩 카드 지갑","No.484306","새들 실루엣을 담은 컴팩트 월렛. 오블리크 자카드로 포인트를 줬습니다."],
+["디올","DIOR","신발","슬링백 펌프스 자디올","No.879558","자디올 리본 밴드가 시그니처인 슬링백. 여성스러운 라인의 완성입니다."],
+["구찌","GUCCI","가방","마몬트 스몰 숄더백","No.586900","GG 마몬트 하드웨어와 쉐브론 퀼팅. 구찌의 현대적 아이콘입니다."],
+["구찌","GUCCI","가방","재키 1961 스몰","No.343174","아카이브에서 부활한 재키 백. 피스톤 잠금장치가 빈티지한 매력을 더합니다."],
+["구찌","GUCCI","지갑","GG 마몬트 반지갑","No.877130","마틀라세 가죽과 GG 로고의 조화. 실용적인 반지갑입니다."],
+["구찌","GUCCI","신발","홀스빗 로퍼 1953","No.994251","1953년부터 이어진 홀스빗 로퍼. 클래식한 가죽 로퍼의 정석입니다."],
+["프라다","PRADA","가방","리에디션 2005 나일론 호보백","No.616440","프라다 나일론의 부활. 미니멀한 호보 실루엣에 트라이앵글 로고가 포인트입니다."],
+["프라다","PRADA","가방","갈레리아 사피아노 미디엄","No.958485","사피아노 가죽의 구조적인 아름다움. 프라다의 대표 토트백입니다."],
+["프라다","PRADA","지갑","사피아노 트라이앵글 지갑","No.494716","트라이앵글 로고가 돋보이는 사피아노 월렛. 스크래치에 강한 실용적인 지갑입니다."],
+["프라다","PRADA","신발","다운타운 볼드 스니커즈","No.409076","볼드한 아웃솔과 미니멀한 어퍼. 프라다식 스트릿 럭셔리입니다."],
+["셀린느","CELINE","가방","트리옹프 숄더백 카프스킨","No.711656","트리옹프 캔버스와 카프스킨의 조화. 셀린느의 새로운 아이콘입니다."],
+["셀린느","CELINE","가방","아바 백 스무스 카프스킨","No.202924","유려한 곡선의 숄더백. 미니멀한 실루엣이 어떤 룩에도 녹아듭니다."],
+["셀린느","CELINE","지갑","트리옹프 컴팩트 지갑","No.633817","트리옹프 로고가 포인트인 컴팩트 월렛. 샤이니 카프스킨으로 완성했습니다."],
+["셀린느","CELINE","주얼리","트리옹프 골드 브레이슬릿","No.554484","트리옹프 모티프의 골드 브레이슬릿. 절제된 럭셔리를 손목에."],
+["발렌시아가","BALENCIAGA","가방","아워글래스 스몰 핸드백","No.675686","모래시계 실루엣의 아워글래스 백. B 로고 하드웨어가 강렬한 포인트입니다."],
+["발렌시아가","BALENCIAGA","가방","르 카골 시티백 미디엄","No.917171","빈티지한 아레나 가죽과 스터드 디테일. Y2K 아이콘의 귀환입니다."],
+["발렌시아가","BALENCIAGA","신발","트리플 S 스니커즈","No.615227","어글리 스니커즈 열풍의 시작. 볼륨감 있는 트리플 레이어 솔이 시그니처입니다."],
+["발렌시아가","BALENCIAGA","지갑","캐시 카드 지갑 로고","No.554383","미니멀한 로고 프린트의 카드 월렛. 가볍게 들고 다니기 좋습니다."],
+["샤넬","CHANEL","시계","J12 워치 33mm 세라믹","No.792008","블랙 세라믹의 강렬함과 정밀함. 샤넬 워치메이킹의 아이콘 J12입니다."],
+["에르메스","HERMÈS","시계","아워 H 워치 스몰","No.379987","H 케이스가 시그니처인 아워 H. 에르메스다운 위트와 우아함이 공존합니다."],
+["루이비통","LOUIS VUITTON","주얼리","모노그램 플라워 브레이슬릿","No.997459","모노그램 플라워 참이 달린 브레이슬릿. 은은한 포인트 주얼리입니다."],
+["디올","DIOR","주얼리","CD 네이비 스터드 이어링","No.448278","CD 시그니처 스터드 이어링. 데일리로 착용하기 좋은 클래식 피스입니다."]
+];
+const BRANDS=["전체","샤넬","에르메스","루이비통","디올","구찌","프라다","셀린느","발렌시아가"];
+const CATS=["전체","가방","지갑","신발","시계","주얼리"];
+let curBrand="전체",curCat="전체";
+const PALETTES=[
+["linear-gradient(150deg,#111,#3a3a3a)","#fff"],["linear-gradient(150deg,#f5f3ee,#d9d4c8)","#111"],
+["linear-gradient(150deg,#000,#1c1c22)","#e8e4da"],["repeating-linear-gradient(45deg,#141414 0 14px,#222 14px 28px)","#fff"],
+["linear-gradient(160deg,#ece9e2,#b9b3a6)","#111"],["radial-gradient(circle at 30% 25%,#4a4a4a,#0a0a0a 70%)","#fff"],
+["linear-gradient(150deg,#fff,#cfcfcf)","#111"],["repeating-linear-gradient(90deg,#101010 0 10px,#2b2b2b 10px 20px)","#f2efe8"]];
+const SHAPES=["border-radius:50%;width:62%;height:46%","width:58%;height:58%;transform:rotate(45deg)","border-radius:999px 999px 0 0;width:56%;height:64%","width:66%;height:44%","border-radius:50%;width:48%;height:48%","width:52%;height:68%;border-radius:6px"];
+function chips(el,items,cur,fn){el.querySelectorAll(".chip").forEach(c=>c.remove());
+  items.forEach(it=>{const b=document.createElement("button");b.className="chip"+(it===cur?" on":"");b.textContent=it;
+  b.onclick=()=>fn(it);el.appendChild(b);});}
+function render(){
+  chips(document.getElementById("brandFilters"),BRANDS,curBrand,v=>{curBrand=v;render();});
+  chips(document.getElementById("categories"),CATS,curCat,v=>{curCat=v;render();});
+  const list=PRODUCTS.map((p,i)=>({p,i})).filter(({p})=>(curBrand==="전체"||p[0]===curBrand)&&(curCat==="전체"||p[2]===curCat));
+  document.getElementById("count").textContent=`총 ${list.length}개의 컬렉션 피스`;
+  const grid=document.getElementById("grid");
+  grid.innerHTML=list.length?"":'<div class="empty">해당 조건의 상품이 없습니다.</div>';
+  list.forEach(({p,i})=>{
+    const[bg,fg]=PALETTES[i%PALETTES.length];
+    const card=document.createElement("article");card.className="card";
+    card.innerHTML=`<div class="visual" style="background:${bg};color:${fg}">
+      <span class="tag">${p[1]}</span><span class="shape" style="${SHAPES[i%SHAPES.length]}"></span>
+      <span class="mono">${p[1][0]}</span><span class="no">${p[4]}</span></div>
+      <div class="meta"><div class="brand">${p[1]}</div><h3>${p[0]} ${p[3]}</h3>
+      <div class="cat">${p[2]}</div><div class="row"><span class="pno">${p[4]}</span><a class="kakao" href="https://pf.kakao.com/_DwWnxl/chat" target="_blank" rel="noopener" onclick="event.stopPropagation()">카톡 문의</a></div></div>`;
+    card.onclick=()=>openModal(p,i);
+    grid.appendChild(card);
+  });
+}
+function openModal(p,i){
+  const[bg,fg]=PALETTES[i%PALETTES.length];
+  const mv=document.getElementById("mVisual");
+  mv.style.background=bg;mv.style.color=fg;
+  document.getElementById("mMono").textContent=p[1][0];
+  document.getElementById("mBrand").textContent=p[1]+" · MAISON NOIR SELECTION";
+  document.getElementById("mName").textContent=p[0]+" "+p[3];
+  document.getElementById("mCat").textContent="카테고리 · "+p[2];
+  document.getElementById("mNo").textContent=p[4];
+  document.getElementById("mDesc").textContent=p[5];
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){document.getElementById("overlay").classList.remove("open");document.body.style.overflow="";}
+document.getElementById("closeBtn").onclick=closeModal;
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+render();
+</script>
+</body>
+</html>
