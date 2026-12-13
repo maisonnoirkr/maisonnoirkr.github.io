@@ -93,3 +93,23 @@ img{display:block;max-width:100%}
 .ft p{margin:0 0 8px;font-size:11px;line-height:1.85}
 .ft .cp{color:rgba(244,239,230,.42);font-size:9.5px;letter-spacing:.1em;border-top:1px solid rgba(244,239,230,.14);padding-top:14px;margin-top:18px}
 .ft a{color:#F4EFE6;border-bottom:1px solid rgba(244,239,230,.4)}
+
+/* 살롱 본문 — 2026-12-13 살롱 노트·핏·소재 케어·스타일링·FAQ·채널 상담 (디자인은 그대로, 본문만 보강) */
+.pn{margin:32px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.pn-i{padding:22px 0 6px;border-bottom:1px solid var(--line2)}
+.pn-no{display:block;font-size:8.5px;letter-spacing:.3em;color:var(--bronze);margin-bottom:6px}
+.pn h2{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-size:22px;font-weight:500;margin:0 0 10px;line-height:1.25}
+.pn p{font-size:13px;line-height:1.9;color:var(--soft);margin:0 0 10px}
+.pn p:last-child{margin-bottom:4px}
+.pn b{font-weight:500;color:var(--ink)}
+.pn-c{background:var(--paper);border:1px solid var(--line);padding:20px;margin-top:22px}
+.pn-c h2{font-size:20px}
+.pn-c ol{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--soft)}
+.pn-c li{margin-bottom:5px}
+.pn-link{margin:0}
+.pn-link a{color:var(--ink);border-bottom:1px solid var(--bronze);font-size:12px}
+@media(min-width:820px){
+  .pn{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}
+  .pn-c{grid-column:1/-1}
+  .pn-i{padding:26px 0 10px}
+}
