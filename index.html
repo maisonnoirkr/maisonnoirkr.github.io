@@ -1104,17 +1104,14 @@ footer .f-kakao{background:var(--gold);color:#14120F}
 .sp input{font-size:13px}
 @media(max-width:420px){ .sp input{font-size:12px;letter-spacing:0} }
 
-/* 2) 카테고리 상단 시즌 칩 2개를 모바일에서 2칸으로 나눠 한 화면에 담는다. */
-.season{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible;padding:0 14px 10px}
-.season .chip.season-chip{display:flex;align-items:center;justify-content:center;gap:4px;
-  width:100%;min-width:0;padding:0 6px;height:30px;font-size:9.5px;letter-spacing:0;white-space:nowrap;overflow:hidden}
-.season .chip.season-chip .snow,.season .chip.season-chip .gift{font-size:10px;margin-right:2px}
-.season .chip.season-chip .n,.season .chip.holiday-chip .hn{margin-left:3px;padding-left:4px;font-size:8.5px;letter-spacing:0}
-.season-hint{display:none}
-@media(min-width:640px){
-  .season{display:flex;overflow-x:auto;padding:0 20px 9px;gap:7px}
-  .season .chip.season-chip{width:auto;flex:none;padding:0 12px;font-size:10.5px}
-  .season-hint{display:inline-flex}
+/* 2) 카테고리 상단 시즌 칩 2개를 모바일에서 2칸으로 나눠 오른쪽 숫자가 잘리지 않게 한다. */
+@media(max-width:640px){
+  .season{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;padding:0 14px 10px}
+  .season .chip.season-chip{min-width:0;width:100%;justify-content:center;padding:0 6px;font-size:9.5px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+  .season .chip.season-chip .snow,.season .chip.season-chip .gift{font-size:10px;margin-right:4px}
+  .season .chip.holiday-chip .hn{margin-left:5px;padding-left:5px;font-size:9px;letter-spacing:0;white-space:nowrap}
+  .season .chip.holiday-chip .hol-word,.season .chip.holiday-chip .hn-cat{display:none}
+  .season-hint{grid-column:1/-1;justify-self:center;align-self:center}
 }
 </style>
 </head>
@@ -1232,7 +1229,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
       <nav class="tabs subtabs hide" id="subTabs" aria-label="세부 품목"></nav>
       <nav class="season hide" id="seasonBar" aria-label="시즌 모아보기">
         <button type="button" class="chip season-chip" id="winterChip" aria-pressed="false"><span class="snow" aria-hidden="true">❄️</span>겨울 모아보기<span class="n" id="winterN"></span></button>
-        <button type="button" class="chip season-chip holiday-chip" id="holidayChip" aria-pressed="false" aria-label="12월 25일까지 가방·신발 10% 할인 상품 모아보기"><span class="gift" aria-hidden="true">🎁</span>12/25 홀리데이 10% 할인<span class="hn">가방·신발 <b id="holidayN"></b></span></button>
+        <button type="button" class="chip season-chip holiday-chip" id="holidayChip" aria-pressed="false" aria-label="12월 25일까지 가방·신발 10% 할인 상품 모아보기"><span class="gift" aria-hidden="true">🎁</span>12/25 <span class="hol-word">홀리데이 </span>10% 할인<span class="hn"><span class="hn-cat">가방·신발 </span><b id="holidayN"></b></span></button>
         <span class="season-hint hide" id="winterHint">다시 누르면 전체 상품</span>
         <span class="season-hint hide" id="holidayHint">다시 누르면 전체 상품</span>
       </nav>
