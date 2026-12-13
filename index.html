@@ -221,7 +221,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------------- catalog ---------------- */
 .catalog{margin-top:52px;padding-bottom:8px}
-/* 2026-12-07: ALL ITEMS 제목·대분류 탭·BRAND 칩 줄은 스크롤을 내리면 화면 위로 함께 사라진다(상단 고정 해제)
+/* 2026-12-07: SÉLECTION 제목·대분류 탭·BRAND 칩 줄은 스크롤을 내리면 화면 위로 함께 사라진다(상단 고정 해제)
    — 고정된 채 스크롤을 따라오면 상품 카드를 가려 불편하다는 지적을 반영 */
 .cat-head{position:relative;z-index:1;background:#fff;border-bottom:1px solid var(--line);padding:16px 0 0}
 .cat-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 20px 14px}
@@ -611,7 +611,7 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 .toast-big .tb-t b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.45}
 .toast-big .tb-t span{display:block;margin-top:3px;font-size:10.5px;color:#d8d8d8;line-height:1.55;letter-spacing:.02em;font-weight:300}
 
-/* ---------------- mondayoff 톤: 상단 공지 띠 / 카테고리 메뉴 / TODAY UPDATE / 플로팅 카톡 ---------------- */
+/* ---------------- mondayoff 톤: 상단 공지 띠 / 카테고리 메뉴 / NEW IN / 플로팅 카톡 ---------------- */
 .topnote{display:flex;align-items:center;justify-content:center;gap:9px;height:var(--tn);padding:0 14px;background:#121212;color:#fff;
   font-size:10.5px;letter-spacing:.02em;line-height:1.4;text-align:center}
 .topnote .tn-dot{width:4px;height:4px;border-radius:50%;background:var(--kakao-bg);flex:none}
@@ -887,7 +887,7 @@ body{background:var(--bg);color:var(--ink)}
 /* ---------------- hero (사진 없음 · 색면 + 타이포) ---------------- */
 .hero.va-hero{background:var(--accent);color:#F4EFE6;position:relative;overflow:hidden}
 .hero.va-hero::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold-soft);pointer-events:none;z-index:1}
-.hero.va-hero::after{content:"V";position:absolute;right:-.05em;top:50%;transform:translateY(-50%);
+.hero.va-hero::after{content:"N";position:absolute;right:-.05em;top:50%;transform:translateY(-50%);
   font-family:var(--ff-display);font-size:min(60vw,620px);line-height:1;color:rgba(168,133,78,.085);
   pointer-events:none;letter-spacing:0}
 .va-hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:38px 26px 34px;text-align:center}
@@ -1190,7 +1190,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
 
   <section class="today" id="todaySec">
     <div class="today-head">
-      <h2>TODAY UPDATE</h2>
+      <h2>NEW IN</h2>
       <span class="more" id="todayDate">방금 업데이트</span>
     </div>
     <div class="today-grid" id="todayGrid"></div>
@@ -1199,7 +1199,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
 
   <section class="catalog" id="catalog">
     <div class="cat-head">
-      <div class="cat-title"><h2 id="catName">ALL ITEMS</h2><span class="c" id="catCount"></span></div>
+      <div class="cat-title"><h2 id="catName">SÉLECTION</h2><span class="c" id="catCount"></span></div>
       <nav class="tabs" id="tabs" aria-label="대분류"></nav>
       <nav class="tabs subtabs hide" id="subTabs" aria-label="세부 품목"></nav>
       <nav class="season hide" id="seasonBar" aria-label="시즌 모아보기">
@@ -1776,7 +1776,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
   function isDeleted(p){ return !!(p && p.d && DEL[String(p.d).trim()]); }
   function keepLive(list){ return (list||[]).filter(function(p){ return !isDeleted(p); }); }
   /* ---------------- 'NEW' 신상 배지 (2026-12-04 개선 #1) ----------------
-     TODAY UPDATE 와 같은 기준 — meta.json 의 latest(= 가장 최근 time_stamp)와 같은 날짜(한국 시간)에
+     NEW IN 와 같은 기준 — meta.json 의 latest(= 가장 최근 time_stamp)와 같은 날짜(한국 시간)에
      올라온 상품을 목록 카드와 상세에서 NEW 로 표시한다. 날짜가 바뀌면 배지도 자동으로 옮겨 간다. */
   function dayKey(t){ var d = new Date(t*1000); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
   function isNewProduct(p){
@@ -3202,7 +3202,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
 
   /* ---------------- rails ---------------- */
   var todayItems = [], todayBound = false;
-  /* 2026-12-07 개선 #1: TODAY UPDATE 줄과 ALL ITEMS 첫 조각이 같은 data/n/all-0.json 을 쓴다.
+  /* 2026-12-07 개선 #1: NEW IN 줄과 SÉLECTION 첫 조각이 같은 data/n/all-0.json 을 쓴다.
      한 번만 받아 두고(같은 파일을 두 번 받지 않는다), 목록 쪽에서는 이 파일의 앞 12개를
      건너뛰는 데 쓴다 — 홈에서 같은 상품 12개가 두 번 보이지 않게. */
   var firstChunkP = null;
@@ -3834,8 +3834,8 @@ footer .f-kakao{background:var(--gold);color:#14120F}
     state.cat = null;
     state.q = '';
     state.queue = null;
-    var base = (state.group === '전체') ? 'ALL ITEMS' : state.group;
-    var count = base === 'ALL ITEMS' ? META.total : groupOf(state.group).count;
+    var base = (state.group === '전체') ? 'SÉLECTION' : state.group;
+    var count = base === 'SÉLECTION' ? META.total : groupOf(state.group).count;
     if(!label){
       state.mode = 'feed';
     } else {
@@ -3894,7 +3894,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
     state.queue = null;
     state.mode = cat ? 'cat' : (label === ACC_TAB ? 'acc' : 'feed');
     renderTabs(); renderBrands(); renderCatMenu();
-    var headLabel = (label === '전체') ? 'ALL ITEMS'
+    var headLabel = (label === '전체') ? 'SÉLECTION'
                   : (label === ACC_TAB) ? '악세사리'
                   : (isAccGroup(label) ? '악세사리 · ' + accSubShort(label) : label);
     el('catName').textContent = cat && CATS[cat] ? CATS[cat].label : headLabel;
@@ -3929,7 +3929,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
     state.queue = null;
     state.mode = slug ? 'cat' : 'feed';
     renderBrands(); renderCatMenu();
-    el('catName').textContent = slug && CATS[slug] ? CATS[slug].label : (state.group === '전체' ? 'ALL ITEMS' : state.group);
+    el('catName').textContent = slug && CATS[slug] ? CATS[slug].label : (state.group === '전체' ? 'SÉLECTION' : state.group);
     setCatCount((slug && CATS[slug]) ? CATS[slug].count : groupOf(state.group).count);
     reset(); updateLine(); loadNext(); loadMoreFill();
     pushCatHash();   /* 2026-12-05 개선 #3: 카테고리 화면을 주소에 남긴다(#/c/지갑) */
@@ -4278,7 +4278,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
     state.busy = true;
     var reqMode = state.mode;
     var reqGen = state.gen || 0;
-    /* 2026-12-07 개선 #1: 홈 '전체' 첫 목록은 TODAY UPDATE 에 이미 올린 12개를 건너뛰고
+    /* 2026-12-07 개선 #1: 홈 '전체' 첫 목록은 NEW IN 에 이미 올린 12개를 건너뛰고
        13번째 상품부터 그린다. (정렬이 오래된순이면 겹치지 않으므로 그대로 둔다.)
        개수를 줄이는 게 아니라 순서만 이어지게 하는 변경이라 총 개수·무한 스크롤은 그대로다. */
     var homeFirst = (state.page === 0 && reqMode === 'feed' && state.group === '전체' &&
@@ -4591,7 +4591,7 @@ footer .f-kakao{background:var(--gold);color:#14120F}
     state.winter = false; state.holiday = false;
     state.brand = null; state.queue = null;
     renderTabs(); renderBrands();
-    el('catName').textContent = 'ALL ITEMS';
+    el('catName').textContent = 'SÉLECTION';
     setCatCount(META.total);
     reset(); updateLine(); loadNext();
     pushCatHash('replace');   /* 첫 화면 = 주소에서 카테고리 해시를 뺀다 */
