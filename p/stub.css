@@ -1,0 +1,115 @@
+
+/* MAISON NOIR — 셀렉션 페이지 공통 (2026-12-13) */
+:root{--noir:#14120F;--ecru:#F4EFE6;--paper:#FBF7EF;--ink:#14120F;--soft:#3B382F;
+--muted:#8A8579;--line:#DFD6C4;--line2:#EAE2D2;--bronze:#A8854E;--br:#F4EFE6}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--ecru);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+font-weight:300;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.004em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.sf{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* 머리 */
+.mh{background:var(--noir);color:var(--br)}
+.mh-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.mk{display:flex;flex-direction:column;gap:3px;line-height:1}
+.mk b{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;letter-spacing:.34em;font-weight:500;color:#F4EFE6}
+.mk i{font-style:normal;font-size:8px;letter-spacing:.34em;color:rgba(244,239,230,.62)}
+.kk{border:1px solid rgba(244,239,230,.44);padding:7px 12px;font-size:10px;letter-spacing:.12em;color:#F4EFE6;white-space:nowrap}
+.kk:active{background:rgba(244,239,230,.12)}
+/* LOT 띠 */
+.lot{border-bottom:1px solid var(--line);background:var(--paper)}
+.lot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 18px;font-size:9.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.lot-in .lbl{color:var(--bronze);font-weight:500}
+.lot-in b{color:var(--ink);font-weight:500;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.lot-in .sep{color:var(--line);letter-spacing:0}
+/* 위치 */
+.bc{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:15px 0 4px;font-size:10px;color:var(--muted);letter-spacing:.04em}
+.bc a{border-bottom:1px solid transparent}
+.bc a:active{border-color:var(--line)}
+.bc span{color:#C9C0AE}
+/* 도시에 */
+.ds{display:grid;grid-template-columns:1fr;gap:22px;padding:10px 0 8px}
+@media(min-width:880px){.ds{grid-template-columns:1.02fr .98fr;gap:44px;padding:26px 0 14px}}
+.plate{margin:0}
+.plate .main{width:100%;aspect-ratio:1/1;object-fit:cover;background:#E7DFCF;border:1px solid var(--line)}
+.strip{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 auto;width:62px;height:62px;object-fit:cover;background:#E7DFCF;border:1px solid var(--line);opacity:.82}
+.card .house{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);margin:0 0 10px}
+.card h1{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-weight:500;font-size:clamp(26px,6.6vw,40px);Line-height:1.16;margin:0}
+.card .ref{margin:12px 0 0;font-size:10px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+.fiche{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.fiche li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line2);padding:9px 0;font-size:12px}
+.fiche li span{color:var(--muted);letter-spacing:.06em;font-size:10.5px}
+.fiche li b{font-weight:400;color:var(--ink);text-align:right}
+.note{margin:20px 0 0;font-size:13px;line-height:1.85;color:var(--soft)}
+.note b{font-weight:500;color:var(--ink)}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.acts a{display:flex;align-items:center;justify-content:center;height:46px;font-size:12px;letter-spacing:.1em;border:1px solid var(--ink)}
+.acts .go{background:var(--noir);color:var(--br)}
+.acts .kt{background:transparent;color:var(--ink)}
+.acts .kt:active{background:#EBE3D3}
+@media(min-width:520px){.acts{flex-direction:row}.acts a{flex:1;height:48px}}
+/* 살롱 노트 */
+.sn{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 4px}
+.sn h2,.rel h2{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze);font-weight:500;margin:0 0 12px}
+.sn p{margin:0;font-size:12.5px;line-height:1.9;color:var(--soft);max-width:60em}
+.lnks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lnks a{border:1px solid var(--line);padding:8px 12px;font-size:10.5px;letter-spacing:.05em;color:var(--soft);background:var(--paper)}
+.lnks a:active{border-color:var(--bronze);color:var(--bronze)}
+/* 같은 하우스 */
+.rel{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 10px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:760px){.rgrid{grid-template-columns:repeat(6,1fr);gap:14px}}
+.rgrid a{display:block;background:var(--paper);border:1px solid var(--line2);padding:10px 8px}
+.rgrid a span{display:block;font-size:10.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rgrid a em{display:block;font-style:normal;font-size:8.5px;letter-spacing:.1em;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.more{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.12em;border-bottom:1px solid var(--bronze);padding-bottom:3px;color:var(--ink)}
+/* 목록(브라우즈) */
+.idx-head{padding:26px 0 6px;border-bottom:2px solid var(--ink)}
+.idx-head h1{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-weight:500;font-size:clamp(24px,6vw,36px);margin:0;line-height:1.2}
+.idx-head h1 span{display:block;font-family:"Noto Sans KR",sans-serif;font-size:10px;letter-spacing:.24em;color:var(--bronze);margin-top:8px}
+.idx-head .lead{margin:12px 0 0;font-size:12.5px;line-height:1.9;color:var(--soft);max-width:64em}
+.gnav{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0}
+.gnav a{font-size:10px;letter-spacing:.04em;color:var(--soft);border:1px solid var(--line);background:var(--paper);padding:6px 9px}
+.gnav a.on{background:var(--noir);color:var(--br);border-color:var(--noir)}
+.bnav a{font-size:9.5px;letter-spacing:.06em}
+.lst{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.lst li{border-bottom:1px solid var(--line2)}
+.lst a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;padding:11px 2px;font-size:12.5px}
+.lst a b{font-weight:400;color:var(--ink);min-width:0}
+.lst a .r{font-size:9.5px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lst a .meta{grid-column:1/-1;font-size:9.5px;letter-spacing:.06em;color:#9C9587}
+.pager{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:26px 0 6px}
+.pager a,.pager b{min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;border:1px solid var(--line);background:var(--paper);letter-spacing:.04em}
+.pager b{background:var(--noir);color:var(--br);border-color:var(--noir);font-weight:400}
+.pager .gap{border:0;background:none;color:var(--muted)}
+/* 발 */
+.ft{background:var(--noir);color:rgba(244,239,230,.7);margin-top:44px}
+.ft-in{max-width:1180px;margin:0 auto;padding:30px 18px 36px}
+.ft .fk{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;letter-spacing:.42em;color:#F4EFE6;margin-bottom:12px}
+.ft p{margin:0 0 8px;font-size:11px;line-height:1.85}
+.ft .cp{color:rgba(244,239,230,.42);font-size:9.5px;letter-spacing:.1em;border-top:1px solid rgba(244,239,230,.14);padding-top:14px;margin-top:18px}
+.ft a{color:#F4EFE6;border-bottom:1px solid rgba(244,239,230,.4)}
+
+/* 살롱 본문 — 2026-12-13 살롱 노트·핏·소재 케어·스타일링·FAQ·채널 상담 (디자인은 그대로, 본문만 보강) */
+.pn{margin:32px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.pn-i{padding:22px 0 6px;border-bottom:1px solid var(--line2)}
+.pn-no{display:block;font-size:8.5px;letter-spacing:.3em;color:var(--bronze);margin-bottom:6px}
+.pn h2{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-size:22px;font-weight:500;margin:0 0 10px;line-height:1.25}
+.pn p{font-size:13px;line-height:1.9;color:var(--soft);margin:0 0 10px}
+.pn p:last-child{margin-bottom:4px}
+.pn b{font-weight:500;color:var(--ink)}
+.pn-c{background:var(--paper);border:1px solid var(--line);padding:20px;margin-top:22px}
+.pn-c h2{font-size:20px}
+.pn-c ol{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--soft)}
+.pn-c li{margin-bottom:5px}
+.pn-link{margin:0}
+.pn-link a{color:var(--ink);border-bottom:1px solid var(--bronze);font-size:12px}
+@media(min-width:820px){
+  .pn{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}
+  .pn-c{grid-column:1/-1}
+  .pn-i{padding:26px 0 10px}
+}
