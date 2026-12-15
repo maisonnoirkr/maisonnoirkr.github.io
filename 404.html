@@ -37,5 +37,52 @@
 <p><a href="/browse/">셀렉션 인덱스</a> · <a href="/">메종누아 홈</a></p>
 <p class="cp">© 2026 MAISON NOIR · 메종누아 셀렉션 살롱</p>
 </div></footer>
+
+<script>
+/* 2026-12-15 개선 (1번 8031cfa2b 동기화): 살아 있는 상품 링크(/p/{id}/)로 들어오면
+   상세(/#/p/{id})로 바로 이어 준다. 지운 상품이면 이 안내 화면을 그대로 보여 준다. */
+(function(){
+  'use strict';
+  var m = String(location.pathname || '').match(/\/p\/([^\/]+)(?:\/index\.html)?\/?$/);
+  if(!m) return;
+  var id = '';
+  try{ id = decodeURIComponent(m[1] || '').split('?')[0].split('#')[0]; }catch(e){ id = m[1] || ''; }
+  if(!id) return;
+  var imul32 = Math.imul || function(a, b){
+    var ah = (a >>> 16) & 0xffff, al = a & 0xffff, bh = (b >>> 16) & 0xffff, bl = b & 0xffff;
+    return ((al * bl + (((ah * bl + al * bh) << 16) >>> 0)) | 0);
+  };
+  function piHash(s){
+    var enc = encodeURIComponent(String(s || '')), h = 2166136261, i, b;
+    for(i=0;i<enc.length;i++){
+      if(enc.charAt(i) === '%'){ b = parseInt(enc.substr(i+1,2),16); i += 2; }
+      else b = enc.charCodeAt(i);
+      h ^= b; h = (imul32(h, 16777619) >>> 0);
+    }
+    return h % 64;
+  }
+  function later(fn){
+    if(window.requestIdleCallback) requestIdleCallback(fn, {timeout: 1800});
+    else setTimeout(fn, 500);
+  }
+  later(function(){
+    fetch('/data/pi/' + piHash(id) + '.json', {cache:'force-cache'}).then(function(r){
+      if(!r.ok) throw 0; return r.json();
+    }).then(function(map){
+      var loc = (map || {})[id];
+      if(!loc || !loc[0] || loc[1] == null) return;
+      return fetch('/data/c/' + loc[0] + '-' + loc[1] + '.json', {cache:'force-cache'}).then(function(r){
+        if(!r.ok) throw 0; return r.json();
+      }).then(function(list){
+        list = list || [];
+        for(var i=0;i<list.length;i++){
+          var q = list[i] || {};
+          if(String(q.i) === String(id)){ location.replace('/#/p/' + encodeURIComponent(q.i)); return; }
+        }
+      });
+    }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
