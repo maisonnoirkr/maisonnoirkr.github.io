@@ -11,3 +11,4 @@ Sitemap: https://raw.githubusercontent.com/maisonnoirkr/maisonnoirkr.github.io/m
 Sitemap: https://raw.githubusercontent.com/maisonnoirkr/maisonnoirkr.github.io/main/sitemap-7.xml
 Sitemap: https://raw.githubusercontent.com/maisonnoirkr/maisonnoirkr.github.io/main/sitemap-browse.xml
 Sitemap: https://maisonnoirkr.github.io/sitemap-vitrine.xml
+Sitemap: https://maisonnoirkr.github.io/sitemap-m.xml
