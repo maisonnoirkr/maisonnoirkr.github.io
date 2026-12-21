@@ -75,7 +75,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
-  var CFG_B64 = "eyJzaXRlIjoiaHR0cHM6Ly82dml2aWRtay11aS5naXRodWIuaW8vP3V0bV9zb3VyY2U9aWdfamluYTE0MTY5MiIsImtha2FvIjoidml2aWQwNzgiLCJjaGF0IjoiaHR0cHM6Ly9vcGVuLmtha2FvLmNvbS9vL3M1cFhYeUhlIiwiY2FyZHMiOnsic2l0ZSI6eyJpY28iOiLwn4yQIiwidGl0bGUiOiLsgqzsnbTtirjroZwg7J2064+ZIiwic3ViIjoiVklWSUQg7Ie866O4IOyghOyytCDsg4Htkogg67O06riwIn0sImtha2FvIjp7ImljbyI6IvCfkqwiLCJ0aXRsZSI6Iuy5tO2GoSBJRDogdml2aWQwNzgiLCJzdWIiOiLstpTqsIAg7IucIDHrp4wg7ZWg7J24IMK3IOuIjOufrOyEnCDslYTsnbTrlJQg67O17IKsIn0sImNoYXQiOnsiaWNvIjoi8J+SrCIsInRpdGxlIjoi7Jik7ZSI7LGE7YyFIOuwlOuhnOqwgOq4sCIsInN1YiI6Iuy5tOy5tOyYpO2GoSDsmKTtlIjssYTtjIXsnLzroZwg67CU66GcIOusuOydmO2VmOq4sCJ9fSwiY29waWVkIjoi4pyTIOuzteyCrCDsmYTro4whIOy5tO2GoSDsuZzqtazstpTqsIDsl5Ag67aZ7Jes64Sj7Ja0IOyjvOyEuOyalC4iLCJjb3B5RmFpbCI6IuuzteyCrOqwgCDslYgg65CY66m0IOy5tO2GoSBJRCB2aXZpZDA3OCDsnYQg6ri46rKMIOuIjOufrCDsp4HsoJEg67O17IKs7ZW0IOyjvOyEuOyalC4ifQ==";
+  var CFG_B64 = "eyJzaXRlIjoiaHR0cHM6Ly82dml2aWRtay11aS5naXRodWIuaW8vP3V0bV9zb3VyY2U9aWdfamluYTE0MTY5MiIsImtha2FvIjoidml2aWQwNzgiLCJrYWthb0FwcCI6Imtha2FvdGFsazovL2xhdW5jaCIsImNoYXQiOiJodHRwczovL29wZW4ua2FrYW8uY29tL28vczVwWFh5SGUiLCJjYXJkcyI6eyJzaXRlIjp7ImljbyI6IvCfjJAiLCJ0aXRsZSI6IuyCrOydtO2KuOuhnCDsnbTrj5kiLCJzdWIiOiJWSVZJRCDsh7zro7gg7KCE7LK0IOyDge2SiCDrs7TquLAifSwia2FrYW8iOnsiaWNvIjoi8J+SrCIsInRpdGxlIjoi7Lm07YahIElEOiB2aXZpZDA3OCIsInN1YiI6Iuy2lOqwgCDsi5wgMeunjCDtlaDsnbggwrcg64iE66W066m0IOuzteyCrCDtm4Qg7Lm07YahIOyLpO2WiSJ9LCJjaGF0Ijp7ImljbyI6IvCfkqwiLCJ0aXRsZSI6IuyYpO2UiOyxhO2MhSDrsJTroZzqsIDquLAiLCJzdWIiOiLsubTsubTsmKTthqEg7Jik7ZSI7LGE7YyF7Jy866GcIOuwlOuhnCDrrLjsnZjtlZjquLAifX0sImNvcGllZCI6IuKckyB2aXZpZDA3OCDrs7Xsgqwg7JmE66OMISDsubTthqHsl5DshJwg7Lmc6rWsIOy2lOqwgO2VtCDso7zshLjsmpQuIiwiY29weUZhaWwiOiLrs7XsgqzqsIAg7JWIIOuQmOuptCDsubTthqEgSUQgdml2aWQwNzgg7J2EIOq4uOqyjCDriIzrn6wg7KeB7KCRIOuzteyCrO2VtCDso7zshLjsmpQuIn0=";
   function b64utf8(s){
     try{
       var bin = atob(s), bytes = new Uint8Array(bin.length);
@@ -167,6 +167,8 @@
   kakaoCard.addEventListener('click', function(){
     if(copyBusy) return; copyBusy = true;
     showToast(copyNow(CFG.kakao) ? CFG.copied : CFG.copyFail);
+    /* 아이디 복사와 동시에 카카오톡 앱 실행 (스킴은 CFG Base64 안에만 존재) */
+    try{ if(CFG.kakaoApp) location.href = CFG.kakaoApp; }catch(e){}
     setTimeout(function(){ copyBusy = false; }, 700);
   });
 
