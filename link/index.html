@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f6">
+<title>VIVID | LINK</title>
+<meta name="description" content="VIVID 공식 링크">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="naverbot" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131313'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23c0a469' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#131313;--muted:#8a8781;--line:#eceae4;--soft:#f4f2ed;--gold:#b99a64;--kakao:#fee500;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{
+    min-height:100vh;min-height:-webkit-fill-available;
+    background:linear-gradient(180deg,#faf9f6 0%,#f2f0ea 100%);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.02em;line-height:1.45;word-break:keep-all;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:calc(40px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));
+  }
+  .wrap{width:100%;max-width:420px;}
+  .brand{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:16px;font-weight:500;letter-spacing:.42em;text-indent:.42em;text-align:center;margin:0;color:var(--ink);}
+  .brand::after{content:"";display:block;width:26px;height:1px;background:var(--gold);margin:13px auto 0;}
+  .tag{margin:32px 0 22px;text-align:center;}
+  .tag b{display:block;font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1.3;}
+  .tag span{display:block;margin-top:8px;font-size:13px;color:#7c7a74;font-weight:400;}
+  .cards{display:flex;flex-direction:column;gap:12px;}
+  .card{
+    width:100%;display:flex;align-items:center;gap:14px;padding:18px 17px;
+    border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);
+    box-shadow:0 4px 14px rgba(20,20,20,.05);
+    font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .card:active{transform:scale(.985);box-shadow:0 2px 8px rgba(20,20,20,.06);}
+  .card:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;}
+  .tx{flex:1;min-width:0;display:block;}
+  .t{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.03em;line-height:1.4;}
+  .s{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--muted);line-height:1.45;}
+  .go{flex:0 0 auto;color:#b6b3ab;display:flex;align-items:center;}
+  .go svg{width:18px;height:18px;display:block;}
+  .card.main{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+  .card.main .ico{background:rgba(255,255,255,.11);}
+  .card.main .s{color:rgba(255,255,255,.62);}
+  .card.main .go{color:rgba(255,255,255,.75);}
+  .card.kakao .ico{background:var(--kakao);}
+  .foot{margin-top:26px;text-align:center;font-size:11.5px;color:#a39f97;letter-spacing:.01em;}
+  .loading{text-align:center;color:var(--muted);font-size:13px;padding:44px 0;}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,16px);max-width:calc(100vw - 40px);
+    padding:13px 18px;border-radius:14px;background:var(--ink);color:#fff;
+    font-size:13.5px;font-weight:600;line-height:1.45;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="brand">VIVID</p>
+  <div class="tag"><b>VIVID</b><span>공식 링크</span></div>
+  <div class="cards" id="cards"><div class="loading">불러오는 중…</div></div>
+  <p class="foot">© VIVID</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var CFG_B64 = "eyJzaXRlIjoiaHR0cHM6Ly82dml2aWRtay11aS5naXRodWIuaW8vP3V0bV9zb3VyY2U9aWdfamluYTE0MTY5MiIsImtha2FvIjoidml2aWQwNzgiLCJjaGF0IjoiaHR0cHM6Ly9vcGVuLmtha2FvLmNvbS9vL3M1cFhYeUhlIiwiY2FyZHMiOnsic2l0ZSI6eyJpY28iOiLwn4yQIiwidGl0bGUiOiLsgqzsnbTtirjroZwg7J2064+ZIiwic3ViIjoiVklWSUQg7Ie866O4IOyghOyytCDsg4Htkogg67O06riwIn0sImtha2FvIjp7ImljbyI6IvCfkqwiLCJ0aXRsZSI6Iuy5tO2GoSBJRDogdml2aWQwNzgiLCJzdWIiOiLstpTqsIAg7IucIDHrp4wg7ZWg7J24IMK3IOuIjOufrOyEnCDslYTsnbTrlJQg67O17IKsIn0sImNoYXQiOnsiaWNvIjoi8J+SrCIsInRpdGxlIjoi7Jik7ZSI7LGE7YyFIOuwlOuhnOqwgOq4sCIsInN1YiI6Iuy5tOy5tOyYpO2GoSDsmKTtlIjssYTtjIXsnLzroZwg67CU66GcIOusuOydmO2VmOq4sCJ9fSwiY29waWVkIjoi4pyTIOuzteyCrCDsmYTro4whIOy5tO2GoSDsuZzqtazstpTqsIDsl5Ag67aZ7Jes64Sj7Ja0IOyjvOyEuOyalC4iLCJjb3B5RmFpbCI6IuuzteyCrOqwgCDslYgg65CY66m0IOy5tO2GoSBJRCB2aXZpZDA3OCDsnYQg6ri46rKMIOuIjOufrCDsp4HsoJEg67O17IKs7ZW0IOyjvOyEuOyalC4ifQ==";
+  function b64utf8(s){
+    try{
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      if(typeof TextDecoder === 'function') return new TextDecoder('utf-8').decode(bytes);
+      return decodeURIComponent(escape(bin));
+    }catch(e){ return ''; }
+  }
+  var CFG = null;
+  try{ CFG = JSON.parse(b64utf8(CFG_B64)); }catch(e){ CFG = null; }
+  if(!CFG) return;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var cards = document.getElementById('cards');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3400);
+  }
+
+  /* iOS(WKWebView)·구형 안드로이드 인앱 브라우저용 복사 */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+    ta.style.width = '1px'; ta.style.height = '1px'; ta.style.padding = '0';
+    ta.style.border = '0'; ta.style.outline = '0'; ta.style.boxShadow = 'none';
+    ta.style.background = 'transparent'; ta.style.opacity = '0'; ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      if(isIOS){
+        ta.contentEditable = 'true'; ta.readOnly = false;
+        var range = document.createRange(); range.selectNodeContents(ta);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        ta.setSelectionRange(0, 999999);
+      } else {
+        ta.focus(); ta.select(); ta.setSelectionRange(0, 999999);
+      }
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyNow(text){
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        var p = navigator.clipboard.writeText(text);
+        if(p && p.catch) p.catch(function(){});
+      }
+    }catch(e){}
+    return ok;
+  }
+
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5L15.5 12 9 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="11" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M15.2 8.5V6.7A2.2 2.2 0 0 0 13 4.5H7.2A2.2 2.2 0 0 0 5 6.7v7.4a2.2 2.2 0 0 0 2.2 2.2h1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+  function makeCard(opt){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card' + (opt.cls ? ' ' + opt.cls : '');
+    b.setAttribute('aria-label', opt.aria || opt.title);
+    var ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = opt.ico;
+    var tx = document.createElement('span'); tx.className = 'tx';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = opt.title;
+    var s = document.createElement('span'); s.className = 's'; s.textContent = opt.sub;
+    tx.appendChild(t); tx.appendChild(s);
+    var go = document.createElement('span'); go.className = 'go'; go.innerHTML = opt.icon || CHEV;
+    b.appendChild(ico); b.appendChild(tx); b.appendChild(go);
+    return b;
+  }
+
+  var c = CFG.cards;
+  var siteCard = makeCard({ico:c.site.ico, title:c.site.title, sub:c.site.sub, cls:'main', aria:c.site.title});
+  siteCard.id = 'siteCard';
+  siteCard.addEventListener('click', function(){ location.href = CFG.site; });
+
+  var kakaoCard = makeCard({ico:c.kakao.ico, title:c.kakao.title, sub:c.kakao.sub, cls:'kakao', aria:c.kakao.title, icon:COPY_ICON});
+  kakaoCard.id = 'kakaoCard';
+  var copyBusy = false;
+  kakaoCard.addEventListener('click', function(){
+    if(copyBusy) return; copyBusy = true;
+    showToast(copyNow(CFG.kakao) ? CFG.copied : CFG.copyFail);
+    setTimeout(function(){ copyBusy = false; }, 700);
+  });
+
+  var chatCard = makeCard({ico:c.chat.ico, title:c.chat.title, sub:c.chat.sub, aria:c.chat.title});
+  chatCard.id = 'chatCard';
+  chatCard.addEventListener('click', function(){
+    /* 클릭 제스처 안에서 바로 이동 (인앱 브라우저 팝업 차단 없이 열림) */
+    location.href = CFG.chat;
+  });
+
+  cards.innerHTML = '';
+  cards.appendChild(siteCard);
+  cards.appendChild(kakaoCard);
+  cards.appendChild(chatCard);
+})();
+</script>
+</body>
+</html>
