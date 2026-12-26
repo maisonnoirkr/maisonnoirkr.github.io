@@ -30,10 +30,11 @@ img{display:block;max-width:100%}
 .bc a:active{border-color:var(--line)}
 .bc span{color:#C9C0AE}
 /* 도시에 */
-.ds{display:grid;grid-template-columns:1fr;gap:22px;padding:10px 0 8px}
+.ds{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:10px 0 8px}
 @media(min-width:880px){.ds{grid-template-columns:1.02fr .98fr;gap:44px;padding:26px 0 14px}}
-.plate{margin:0}
-.plate .main{width:100%;aspect-ratio:1/1;object-fit:cover;background:#E7DFCF;border:1px solid var(--line)}
+.plate{margin:0;min-width:0;max-width:100%}
+.ds>.card{min-width:0;max-width:100%}
+.plate .main{width:100%;max-width:100%;aspect-ratio:1/1;object-fit:cover;background:#E7DFCF;border:1px solid var(--line)}
 .strip{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:0 0 auto;width:62px;height:62px;object-fit:cover;background:#E7DFCF;border:1px solid var(--line);opacity:.82}
