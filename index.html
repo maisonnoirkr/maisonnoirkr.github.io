@@ -1517,6 +1517,174 @@ body.wish-view .card .rank-badge{left:6px;top:46px}
 /* ③ 찜 목록 — 선택 사진 저장 버튼은 공유받은 찜 화면에서는 숨긴다 */
 body.shared-view #wishSavePhotos{display:none !important}
 </style>
+
+<style id="redesign1228">
+/* =====================================================================
+   MAISON NOIR (메종누아) — 2026-12-28 전면개편
+   테마: 「PARISIAN MONOCHROME」 파리지앵 럭셔리 하우스 / 초미니멀 흑백
+   · 공지 띠 없는 미니멀 상단 바 · 흰 바탕 검정 활자
+   · 넓은 여백의 화이트 에디토리얼 히어로
+   · 1열 큰 화보 + 2열 비대칭(엇갈린) 그리드 · 직각 모서리
+   · 모노크롬 블랙&화이트 · 플로팅 블랙 알약 하단 네비
+   기존 CSS 뒤에 덧붙여 겹쳐 쓰기만 한다(마크업·JS·데이터 변경 없음).
+   ===================================================================== */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#0A0A0A; --ink-soft:#3C3C3C; --muted:#9A9A9A;
+  --line:#E6E6E3; --line-soft:#F2F2EF; --accent:#0A0A0A; --accent-soft:#F6F6F4;
+  --kakao:#FFFFFF; --kakao-bg:#0A0A0A;
+  --gold:#0A0A0A; --gold-soft:rgba(10,10,10,.22);
+  --radius:0px; --shadow:none;
+  --tn:0px;
+}
+body{background:#FFFFFF;color:#0A0A0A}
+
+/* ---------------- 미니멀 상단 바 (공지 띠 없음) ---------------- */
+.topnote{display:none}
+.hdr,.hdr.plain{background:#FFFFFF;border-bottom:1px solid #E4E4E1;box-shadow:none;height:60px;padding:0 6px}
+.hdr .ic{color:#0A0A0A}
+.hdr .logo{margin:0 auto;padding-left:.34em;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;letter-spacing:.34em;font-weight:500;color:#0A0A0A;text-transform:uppercase}
+.hdr .badge{background:#0A0A0A;color:#FFFFFF}
+.d-hdr{background:rgba(255,255,255,.97)}
+.d-hdr .logo{font-size:13px;letter-spacing:.26em;padding-left:.26em}
+.catmenu{background:#FFFFFF;border-bottom:1px solid #ECECEA;padding:9px 16px;gap:20px}
+.catmenu a{font-size:10px;letter-spacing:.22em;color:#8C8C8C}
+.catmenu a.on{color:#0A0A0A;border-bottom-color:#0A0A0A;font-weight:500}
+
+/* ---------------- 히어로 — 넓은 여백의 모노크롬 화보 ---------------- */
+.hero.va-hero{background:#FFFFFF;color:#0A0A0A}
+.hero.va-hero::before,.hero.va-hero::after{display:none}
+.va-hero-in{padding:44px 24px 32px;text-align:center}
+.va-k{color:#9A9A9A;letter-spacing:.52em;font-size:8px;font-family:"Noto Sans KR",sans-serif;padding-left:.52em}
+.hero.va-hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#0A0A0A;font-size:clamp(32px,10vw,44px);letter-spacing:.12em;line-height:1.05;margin:16px 0 0;padding-left:.12em}
+.va-han{margin:14px 0 0;color:#0A0A0A;letter-spacing:.62em;font-size:10px;padding-left:.62em;font-family:"Noto Sans KR",sans-serif}
+.va-rule{width:1px;height:26px;background:#0A0A0A;margin:20px auto 16px;opacity:1}
+.va-desc{color:#6A6A6A;font-size:10.5px;line-height:2.05;letter-spacing:.02em;margin:0 auto 22px;font-family:"Noto Sans KR",sans-serif;font-weight:300}
+.hero.va-hero .hero-btns{justify-content:center;gap:8px}
+.hero.va-hero .hero-cta{background:#0A0A0A;border:1px solid #0A0A0A;color:#FFFFFF;letter-spacing:.2em;padding:13px 22px;font-size:9px;font-weight:500}
+.hero.va-hero .hero-cta:hover{border-color:#0A0A0A;color:#FFFFFF;opacity:.86}
+.hero.va-hero .hero-kakao{background:#FFFFFF;border:1px solid #0A0A0A;color:#0A0A0A;letter-spacing:.14em;padding:13px 20px;font-size:9.5px}
+
+/* ---------------- 검색 (얇은 밑줄 · 검정 활자) ---------------- */
+.isearch{padding:6px 20px 0}
+.is-form{border:0;border-bottom:1px solid #0A0A0A;background:transparent;height:44px;padding-left:0}
+.is-form .is-ic{color:#0A0A0A;width:32px;justify-content:flex-start}
+.is-form .is-ic svg{width:16px;height:16px}
+.is-form input{font-size:12.5px;font-weight:300;letter-spacing:.02em}
+.is-form input::placeholder{color:#B0B0B0;font-size:11px;letter-spacing:.02em}
+.is-btn{background:transparent;color:#0A0A0A;letter-spacing:.28em;font-size:9px;padding:0 2px 0 10px;font-weight:500}
+.is-btn:hover{background:transparent;color:#0A0A0A;opacity:.6}
+.is-keys{margin-top:6px}
+.is-keys .lbl{color:#B0B0B0;letter-spacing:.24em}
+.is-keys button{color:#7A7A7A;font-size:10px}
+.is-keys button:hover{color:#0A0A0A;border-bottom-color:#0A0A0A}
+
+/* ---------------- TODAY — 1열 큰 화보 + 2열 비대칭 ---------------- */
+.today{padding:18px 0 6px}
+.today-head{padding:0 20px 10px;border-bottom:1px solid #0A0A0A}
+.today-head .ttab{font-family:"Cormorant Garamond",Georgia,serif;font-size:13px;letter-spacing:.26em;color:#9A9A9A;font-weight:500}
+.today-head .ttab.on{color:#0A0A0A;border-bottom-color:#0A0A0A}
+.today-head .ttab-sep{display:none}
+.today-head .more{font-size:8px;letter-spacing:.18em;color:#9A9A9A}
+.today-brands{padding:10px 20px 2px;gap:6px}
+.today-brands .tb-lbl{font-family:"Cormorant Garamond",Georgia,serif;color:#0A0A0A;letter-spacing:.22em}
+.today-brands .tchip{background:#FFFFFF;border:1px solid #DEDEDb;color:#5A5A5A;height:28px;padding:0 11px;font-size:9.5px;letter-spacing:.08em;font-weight:400}
+.today-brands .tchip.on{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.today-brands .tchip.on .n{color:rgba(255,255,255,.72)}
+.today-brand-all{padding:8px 20px 0}
+.today-brand-all button{border:1px solid #0A0A0A;color:#0A0A0A;background:transparent}
+.today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:26px;padding:22px 18px 8px}
+.today-grid .card:nth-child(1){grid-column:1/-1}
+.today-grid .card:nth-child(1) .thumb{aspect-ratio:5/4}
+.today-grid .card:nth-child(even){margin-top:34px}
+.today-more{padding:18px 20px 4px}
+.today-more a{color:#0A0A0A;border-bottom-color:#0A0A0A;letter-spacing:.24em}
+
+/* ---------------- 카드 — 직각 · 무테두리 · 세리프 이름 ---------------- */
+.card{background:transparent;border:0;padding:0;border-radius:0}
+.card .thumb{background:#F4F4F2;box-shadow:none;border-radius:0}
+.card .brand-badge{background:#FFFFFF;color:#0A0A0A;letter-spacing:.22em;font-weight:500}
+.card .thumb-count{background:rgba(10,10,10,.55);color:#FFFFFF}
+.card .heart{color:#0A0A0A}
+.card .heart::before{background:rgba(255,255,255,.9)}
+.card .heart.on{color:#0A0A0A}
+.card .new-badge{background:#0A0A0A;color:#FFFFFF;letter-spacing:.18em}
+.card .rank-badge{background:#0A0A0A;color:#FFFFFF}
+.card .p-name{font-family:"Noto Serif KR",Georgia,serif;font-weight:400;font-size:11px;line-height:1.55;margin:10px 0 4px;color:#0A0A0A;letter-spacing:.01em}
+.card .p-meta{color:#9A9A9A;letter-spacing:.12em;margin:0;font-size:8.5px}
+.card .p-meta .dot{background:#C8C8C8}
+.card .p-meta .ask,.card .p-meta .p-no{color:#9A9A9A}
+.card .cnav-b{background:rgba(10,10,10,.5)}
+.card .cnav-dots{background:rgba(10,10,10,.35)}
+
+/* ---------------- 카탈로그 — 2열 비대칭 (첫 카드 1열 화보) ---------------- */
+.catalog{margin-top:20px}
+.cat-head{background:#FFFFFF;border-bottom:1px solid #0A0A0A;padding:16px 0 0}
+.cat-title{padding:0 20px 12px}
+.cat-title h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;letter-spacing:.3em;color:#0A0A0A}
+.cat-title .c{color:#9A9A9A;letter-spacing:.14em}
+.tab{color:#A0A0A0;letter-spacing:.08em;border-bottom-color:transparent}
+.tab.active{color:#0A0A0A;border-bottom-color:#0A0A0A;font-weight:500}
+.chip{background:#FFFFFF;border:1px solid #DEDEDB;color:#666666;border-radius:0}
+.chip .n{color:#A0A0A0}
+.chip.active{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.chip.active .n{color:rgba(255,255,255,.72)}
+.season .chip.season-chip{background:#FFFFFF;border-color:#DEDEDB;color:#666666}
+.season .chip.season-chip.active{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.season .chip.week-chip{background:#FFFFFF;border-color:#DEDEDB;color:#0A0A0A}
+.season .chip.week-chip.active{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.weekdays .wchip{background:#FFFFFF;border-color:#DEDEDB;color:#666666}
+.weekdays .wchip.on{background:#0A0A0A;border-color:#0A0A0A;color:#FFFFFF}
+.daysep{border-top:1px solid #E6E6E3;color:#0A0A0A}
+.daysep .dd{color:#0A0A0A}
+.cat-hint{border-top:1px solid #E6E6E3;color:#5A5A5A}
+.cat-hint .ar{color:#0A0A0A}
+.result-line{color:#9A9A9A}
+.result-line b{color:#0A0A0A}
+.rl-copy{background:#FFFFFF;border-color:#E2E2E0;color:#6A6A6A;border-radius:0}
+.sortb{color:#A0A0A0}
+.sortb.on{color:#0A0A0A;border-bottom-color:#0A0A0A}
+.grid{gap:26px 14px;padding:22px 18px 30px}
+.grid > .card:first-child{grid-column:1/-1}
+.grid > .card:first-child .thumb{aspect-ratio:5/4}
+.grid > .card:nth-child(even){margin-top:34px}
+
+/* ---------------- 푸터 · 플로팅 ---------------- */
+.toTop{background:#FFFFFF;border:1px solid #E2E2E0;color:#0A0A0A}
+.toTop:active{background:#F2F2EF}
+.qr-t{color:#0A0A0A}
+
+/* ---------------- 모바일 하단 네비 — 플로팅 블랙 알약 ---------------- */
+@media(max-width:768px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .mbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:#0A0A0A;border:0;border-top:0;border-radius:999px;padding:0 6px;height:56px;box-shadow:0 14px 30px rgba(0,0,0,.28);overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mbar .mb{color:rgba(255,255,255,.58);height:56px;font-size:9.5px;letter-spacing:.06em}
+  .mbar .mb svg{width:18px;height:18px}
+  .mbar .mb.on{color:#FFFFFF}
+  .mbar .mb-k{background:#FFFFFF;color:#0A0A0A;border-radius:999px;height:42px;margin:7px 2px 7px 4px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+  .toTop{bottom:calc(82px + env(safe-area-inset-bottom))}
+  body.detail-open .toTop{bottom:calc(160px + env(safe-area-inset-bottom))}
+  body.shared-view .wishbar{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+
+/* =====================================================================
+   데스크톱(≥900px): 넓은 여백 유지 + 첫 카드 화보
+   ===================================================================== */
+@media(min-width:900px){
+  .hdr .logo{font-size:20px;letter-spacing:.4em;padding-left:.4em}
+  .va-hero-in{padding:66px 40px 58px;text-align:center}
+  .hero.va-hero h1{font-size:clamp(48px,4.6vw,64px)}
+  .hero.va-hero .hero-btns{justify-content:center}
+  .va-desc{margin-left:auto;margin-right:auto;margin-bottom:24px}
+  .today-grid{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:40px;padding:24px 40px 8px}
+  .today-grid .card:nth-child(n+2){margin-top:0}
+  .today-grid .card:nth-child(1){grid-column:1/-1}
+  .today-grid .card:nth-child(1) .thumb{aspect-ratio:21/9}
+  .grid{gap:36px 18px;padding:26px 40px 40px}
+  .grid > .card:nth-child(even){margin-top:0}
+  .grid > .card:first-child{grid-column:1/-1}
+  .grid > .card:first-child .thumb{aspect-ratio:21/9}
+}
+</style>
 </head>
 <body>
 
