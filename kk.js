@@ -1,6 +1,6 @@
 /* 카톡 문의 링크 — 주소를 조각으로 조립해 클릭할 때만 연다 (2026-12-13) */
 (function(){
-  var P = ["https://","pf.","ka","kao",".com/","_DwW","nxl/","chat"].join('');
+  var P = ["https://","op","en.ka","kao",".com","/me/","vivid12"].join('');
   window.KK_URL = P;
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[data-kk]') : null;
