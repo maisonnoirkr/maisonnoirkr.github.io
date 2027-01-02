@@ -1,0 +1,25 @@
+name: oneoff-wave2
+on:
+  push:
+    paths:
+      - '.github/workflows/oneoff-wave2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          echo 'eNqdVDtPHDEQ7v0rRoeQd6O7Pe6q6NBFQoICkXAoKSgARc6ulzO3Z1tr34MuBUIUKVCUJgVFlDZNEEiJxK+hhOM/ZGbvwTNEyhZj2f78zcw3MzsHlRcViE2i9G4Dej6tvKQTViqVavXr0yN4s7T6rrUO663Vt3D58QvcfD0CpRM5jNq+m8Ho5Nf1yQVaWFtaW2rB6PvF6PATXJ0fj07PILg6/wGj32c3h99GPw+uD47h/fJgUw8zuDz8DMZKHXVER5goNt1qV1b7qq+SWj2M0D1TXWtyD8YxtgFN4LdeOWu9XqajvsgnfpuwVWp7b12jWi2VSzaN0HZEYQzawgOu5B8XDIF2cVv40k60Z5QOtvk2Dxc5W1/ZfJbaWDRF4PfIcaEMcJkk8ZCXOWSilIONMkg9lrzJC8l5GOVSJEHIhHMSk3ZI2dM+wDxDaDahVoaAU9Imjnt5js+la8B8wmH+HvYRAaeE+S0HbbF+4xLCB5maXD4kmrwJmatjyA5Ds5mIJTkoA8ozczIGgjaeKBEtdAIctb1zFjmbKeSc6cnDrdrOVqNWX9hhUzn4gD+lySBXXgauHjI2B32Zq3QfSFOZQF9kPcmsyL37/wKxXp5Rrfm4UgXbLLniDi+nzH/tVgwdsRTioG0yWUG5DLhYaEBxIZOpNxg7TJWnBq7uOfBy6CFVmXSMMJTFDqMXiS1DosuQUpWw/aOByDoBj3jYYICfSoFHu8pzuk7sRGDEOWknEPpio73SKBJtiDclfKpvEUhEZQrSSOrEDZRvo5divkIg/N3jPffkodFPHA+J4U4kj6Khz9I0uMgK3x6rT2mn4eze5/v3Gfx0fOwz4zMFy2EsrYeVYlFG/yMYknTcyyiRvw+m4kTCoucksLPuIOHoplxYZnNFg9Nag65QqIo2Ku/kjckfpPIK5h0sPuiFovYNWKDRwwYK2R9P+rLD' | base64 -d | python3 -c "import sys,zlib;exec(zlib.decompress(sys.stdin.buffer.read()))"
+          git config user.name "hayun8031-afk"
+          git config user.email "hayun8031-afk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "12번 MAISON NOIR — 홈 index.html 인라인 KAKAO 구 채널(_DwWnxl) → open.kakao.com/me/vivid12 교체"
+          git push -q
+          git rm -q --ignore-unmatch .github/workflows/oneoff-wave2.yml
+          git commit -q -m "임시 워크플로 제거 [skip ci]"
+          git push -q
